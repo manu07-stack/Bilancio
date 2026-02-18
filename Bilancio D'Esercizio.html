@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bilancio d'Esercizio | Interactive Map</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #e67e22;
+            --bg: #f4f7f6;
+            --white: #ffffff;
+            --text: #34495e;
+            --ordinario: #3498db;
+            --abbreviato: #f1c40f;
+            --micro: #e74c3c;
+        }
+
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; line-height: 1.6; }
+        header { background: var(--primary); color: var(--white); padding: 2rem; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
+        
+        /* Sezione Tipologie */
+        .types-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
+        .type-card { background: var(--white); padding: 1.5rem; border-radius: 12px; border-top: 8px solid; box-shadow: 0 6px 15px rgba(0,0,0,0.05); transition: transform 0.3s; }
+        .type-card:hover { transform: translateY(-5px); }
+        .type-card.ordinario { border-color: var(--ordinario); }
+        .type-card.abbreviato { border-color: var(--abbreviato); }
+        .type-card.micro { border-color: var(--micro); }
+
+        /* Dashboard Interattiva */
+        .dashboard { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        @media (max-width: 850px) { .dashboard { grid-template-columns: 1fr; } }
+
+        .panel { background: var(--white); border-radius: 15px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .panel-header { background: var(--primary); color: var(--white); padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+        .panel-body { padding: 1.5rem; }
+
+        .group-title { font-weight: bold; background: #ecf0f1; padding: 0.5rem 1rem; margin-top: 1rem; border-radius: 5px; color: var(--primary); border-left: 4px solid var(--accent); }
+        ul { list-style: none; padding-left: 1rem; }
+        li { margin: 0.5rem 0; font-size: 0.95rem; display: flex; align-items: center; }
+        li::before { content: "•"; color: var(--accent); font-weight: bold; width: 1rem; display: inline-block; }
+
+        /* Widget Calcolo */
+        .calculator { background: #2c3e50; color: white; padding: 2rem; border-radius: 15px; margin-top: 2rem; }
+        .calc-input { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 8px; border-radius: 4px; width: 100px; }
+
+        .doc-tag { display: inline-block; padding: 2px 8px; background: #e67e22; color: white; border-radius: 4px; font-size: 0.75rem; margin-right: 5px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1><i class="fas fa-balance-scale"></i> Bilancio d'Esercizio</h1>
+    <p>Mappa Concettuale Interattiva - Art. 2423 C.C.</p>
+</header>
+
+<div class="container">
+    <div class="types-grid">
+        <div class="type-card ordinario">
+            <h3><i class="fas fa-file-invoice-dollar"></i> Bilancio Ordinario</h3>
+            <p>Obbligatorio per le grandi imprese. Include:</p>
+            <ul>
+                <li>Stato Patrimoniale</li>
+                <li>Conto Economico</li>
+                <li>Rendiconto Finanziario</li>
+                <li>Nota Integrativa</li>
+            </ul>
+        </div>
+        <div class="type-card abbreviato">
+            <h3><i class="fas fa-file-contract"></i> In Forma Abbreviata</h3>
+            <p>Per imprese di medie dimensioni. Semplificazioni su:</p>
+            <ul>
+                <li>SP, CE e Nota Integrativa abbreviati</li>
+                <li>Esonero dal Rendiconto Finanziario</li>
+            </ul>
+        </div>
+        <div class="type-card micro">
+            <h3><i class="fas fa-store"></i> Micro-Imprese</h3>
+            <p>Massima semplificazione:</p>
+            <ul>
+                <li>Solo SP e CE semplificati</li>
+                <li>Esonero dalla Nota Integrativa (se i dati sono in calce al SP)</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="dashboard">
+        <div class="panel">
+            <div class="panel-header">
+                <span><i class="fas fa-vault"></i> STATO PATRIMONIALE (Art. 2424)</span>
+                <small>Situazione Patrimoniale</small>
+            </div>
+            <div class="panel-body">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div>
+                        <div class="group-title">ATTIVO (Impieghi)</div>
+                        <ul>
+                            <li><span class="doc-tag">A</span>Crediti v/soci</li>
+                            <li><span class="doc-tag">B</span>Immobilizzazioni</li>
+                            <li><span class="doc-tag">C</span>Attivo Circolante</li>
+                            <li><span class="doc-tag">D</span>Ratei e Risconti attivi</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="group-title">PASSIVO (Fonti)</div>
+                        <ul>
+                            <li><span class="doc-tag">A</span>Patrimonio Netto</li>
+                            <li><span class="doc-tag">B</span>Fondi rischi e oneri</li>
+                            <li><span class="doc-tag">C</span>TFR</li>
+                            <li><span class="doc-tag">D</span>Debiti</li>
+                            <li><span class="doc-tag">E</span>Ratei e Risconti passivi</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header" style="background: #27ae60;">
+                <span><i class="fas fa-chart-line"></i> CONTO ECONOMICO (Art. 2425)</span>
+                <small>Forma Scalare</small>
+            </div>
+            <div class="panel-body">
+                <div class="group-title">RAGGRUPPAMENTI</div>
+                <ul>
+                    <li><strong>A)</strong> Valore della produzione</li>
+                    <li><strong>B)</strong> Costi della produzione</li>
+                    <li><em style="color: #27ae60;">Differenza (A - B)</em></li>
+                    <li><strong>C)</strong> Proventi e oneri finanziari</li>
+                    <li><strong>D)</strong> Rettifiche di valore attività finanziarie</li>
+                    <li style="border-top: 2px solid #ddd; margin-top: 10px; font-weight: bold;">Utile (o Perdita) d'esercizio</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard" style="margin-top: 2rem;">
+        <div class="panel">
+            <div class="panel-header" style="background: #8e44ad;">
+                <span><i class="fas fa-info-circle"></i> NOTA INTEGRATIVA (Art. 2427)</span>
+            </div>
+            <div class="panel-body">
+                <p>Spiega i dati numerici e illustra:</p>
+                <ul>
+                    <li>Criteri di valutazione applicati (Art. 2426)</li>
+                    <li>Dettaglio delle variazioni nelle voci</li>
+                    <li>Altre informazioni integrative sull'andamento</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header" style="background: #d35400;">
+                <span><i class="fas fa-exchange-alt"></i> RENDICONTO FINANZIARIO</span>
+            </div>
+            <div class="panel-body">
+                <p>Evidenzia le variazioni delle disponibilità liquide derivanti da:</p>
+                <ul>
+                    <li>Attività operativa</li>
+                    <li>Attività di investimento</li>
+                    <li>Attività di finanziamento</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="calculator">
+        <h3><i class="fas fa-calculator"></i> Simulatore Rapido Utile</h3>
+        <p>Inserisci i valori per simulare la struttura scalare del Conto Economico:</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+            <div>
+                Valore Prod. (A): <input type="number" id="valA" class="calc-input" value="1000" oninput="calculate()">
+            </div>
+            <div>
+                Costi Prod. (B): <input type="number" id="valB" class="calc-input" value="800" oninput="calculate()">
+            </div>
+            <div>
+                Oneri Fin. (C): <input type="number" id="valC" class="calc-input" value="50" oninput="calculate()">
+            </div>
+            <div style="font-size: 1.2rem; font-weight: bold;">
+                Utile Stimato: <span id="result" style="color: #2ecc71;">€ 150</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function calculate() {
+        const a = parseFloat(document.getElementById('valA').value) || 0;
+        const b = parseFloat(document.getElementById('valB').value) || 0;
+        const c = parseFloat(document.getElementById('valC').value) || 0;
+        
+        const utile = a - b - c;
+        document.getElementById('result').innerText = '€ ' + utile;
+        document.getElementById('result').style.color = utile >= 0 ? '#2ecc71' : '#e74c3c';
+    }
+</script>
+
+</body>
+</html>
